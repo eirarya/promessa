@@ -1,614 +1,285 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Propósito de 1 Mês — Cordão de Três Dobras</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top, #18181b 0%, #09090b 100%);
-      color: #f4f4f5;
-    }
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .glass-card {
-      background: rgba(24, 24, 27, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cordão de Três Dobras</title>
+<style>
+:root{--bg:#0b0e14;--card:#141925;--card2:#1b2233;--line:#26304a;--txt:#e8ecf5;--mut:#8b96b0;--gold:#f5c26b;--pink:#ff7eb6;--blue:#6bb6ff;--ok:#4ade80;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%}
+body{background:radial-gradient(1200px 600px at 20% -10%,#1a2140 0,var(--bg) 60%) fixed;background-color:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:16px;overflow-x:hidden}
+.wrap{width:100%;max-width:none;margin:0;display:grid;gap:16px}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);text-align:center;color:var(--gold)}
+h2{font-size:1.1rem;margin-bottom:10px;color:var(--gold)}
+.sub{text-align:center;color:var(--mut);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:1rem;min-width:0;flex:1}
+button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.95rem;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--gold)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.pri{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:600}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.tbox{background:var(--card2);border-radius:12px;padding:14px 6px;text-align:center}
+.tbox b{display:block;font-size:clamp(1.6rem,6vw,2.6rem);font-variant-numeric:tabular-nums}
+.tbox span{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.bar{height:14px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold),var(--blue));transition:width .6s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;color:var(--mut);font-size:.9rem}
+.status{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--card2);color:var(--gold);font-size:.85rem}
+.verse{background:var(--card2);border-left:4px solid var(--gold);border-radius:10px;padding:14px;margin:10px 0}
+.verse small{color:var(--gold);font-weight:700}
+.verse p{margin:6px 0;line-height:1.5}
+.verse em{color:var(--mut)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.score .big{font-size:2rem;font-weight:700;color:var(--gold)}
+.score .ind{color:var(--mut);font-size:.9rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.day{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}
+.day.today{border-color:var(--blue);box-shadow:0 0 0 2px #6bb6ff55}
+.day.full{background:#12301f;border-color:var(--ok)}
+.day h3{font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+.tag{background:var(--blue);color:#06121f;border-radius:6px;padding:1px 7px;font-size:.7rem;font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair button{font-size:.8rem;padding:7px 4px}
+.pair button.on{background:var(--ok);color:#062312;border-color:var(--ok);font-weight:600}
+.who{font-size:.75rem;color:var(--mut)}
+.sync{font-size:.85rem;color:var(--mut);margin-top:8px}
+@media(max-width:520px){.timer{gap:6px}.tbox{padding:10px 2px}}
+</style>
 </head>
-<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-4xl mx-auto space-y-6">
-    <!-- Header & Cronômetro -->
-    <header class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-800 pb-6">
-        <div>
-          <span id="status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Em andamento
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-3">
-            Propósito de 1 Mês
-          </h1>
-          <p class="text-sm text-zinc-400 mt-1">
-            De 14/12/2026 às 00:00 até 14/01/2027 às 00:00 (Horário de Brasília)
-          </p>
-        </div>
-        <div class="text-left sm:text-right">
-          <div class="text-xs uppercase tracking-wider text-zinc-500">Progresso do Mês</div>
-          <div id="percent-text" class="mono text-2xl font-bold text-amber-400 mt-0.5">0.00%</div>
-          <div id="hours-text" class="text-xs text-zinc-400 mt-0.5">0h / 744h</div>
-        </div>
-      </div>
+<body>
+<div class="wrap">
+<h1>Cordão de Três Dobras</h1>
+<p class="sub"><span class="nEle">Ele</span> &amp; <span class="nEla">Ela</span> · 31 dias de firmeza e oração</p>
 
-      <!-- Contador -->
-      <div class="grid grid-cols-4 gap-3 sm:gap-4 my-6">
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-center">
-          <div id="days" class="mono text-3xl sm:text-5xl font-bold text-white">31</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-400 mt-1">Dias</div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-center">
-          <div id="hours" class="mono text-3xl sm:text-5xl font-bold text-white">00</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-400 mt-1">Horas</div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-center">
-          <div id="minutes" class="mono text-3xl sm:text-5xl font-bold text-white">00</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-400 mt-1">Minutos</div>
-        </div>
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 text-center">
-          <div id="seconds" class="mono text-3xl sm:text-5xl font-bold text-amber-400">00</div>
-          <div class="text-xs uppercase tracking-wider text-zinc-400 mt-1">Segundos</div>
-        </div>
-      </div>
+<section class="card">
+<h2>Contagem regressiva</h2>
+<span class="status" id="status">...</span>
+<div class="timer">
+<div class="tbox"><b id="d">00</b><span>Dias</span></div>
+<div class="tbox"><b id="h">00</b><span>Horas</span></div>
+<div class="tbox"><b id="m">00</b><span>Minutos</span></div>
+<div class="tbox"><b id="s">00</b><span>Segundos</span></div>
+</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta"><span id="pct">0.00%</span><span id="hrs">0h / 744h</span></div>
+</section>
 
-      <!-- Barra de Progresso Temporal -->
-      <div class="w-full bg-zinc-900 rounded-full h-3 overflow-hidden border border-zinc-800">
-        <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
-      </div>
-    </header>
+<section class="card">
+<h2>Nosso propósito</h2>
+<p style="line-height:1.5"><b class="nEle">Ele</b> e <b class="nEla">Ela</b> prometem, juntos, manter firmeza e autocontrole (sem masturbação) e orar todos os dias durante os 31 dias, com Deus no centro.</p>
+<div class="row" style="margin-top:10px">
+<input id="inEle" placeholder="Nome dele" maxlength="20">
+<input id="inEla" placeholder="Nome dela" maxlength="20">
+</div>
+<div class="verse" id="verse"></div>
+<button id="nextVerse">Próxima passagem</button>
+</section>
 
-    <!-- Sincronização na Nuvem & Perfis -->
-    <section class="glass-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
-        <div>
-          <h2 class="text-base font-semibold text-white flex items-center gap-2">
-            Sincronização em Tempo Real (Nuvem)
-            <span id="sync-status" class="text-xs font-normal px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">
-              Conectando...
-            </span>
-          </h2>
-          <p class="text-xs text-zinc-400 mt-1">
-            Use o mesmo código nos dois celulares para sincronizar automaticamente.
-          </p>
-        </div>
+<section class="card">
+<h2>Sala e perfil</h2>
+<div class="row">
+<input id="code" placeholder="Código do casal" maxlength="24">
+<button class="pri" id="connect">Conectar</button>
+<button id="newCode">Gerar novo código</button>
+</div>
+<div class="row" style="margin-top:10px">
+<label for="me">Quem está neste celular?</label>
+<select id="me"><option value="ele">Ele</option><option value="ela">Ela</option><option value="ambos">Ambos</option></select>
+</div>
+<p class="sync" id="sync">Modo local</p>
+</section>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <input
-            id="room-code-input"
-            type="text"
-            placeholder="Ex: CASAL-2026"
-            class="mono uppercase bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400 w-36"
-          />
-          <button
-            id="connect-room-btn"
-            class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition"
-          >
-            Conectar
-          </button>
-          <button
-            id="generate-room-btn"
-            class="px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium transition"
-            title="Gerar código aleatório"
-          >
-            Novo Código
-          </button>
-        </div>
-      </div>
+<section class="score">
+<div class="card"><h2>Firmeza &amp; Autocontrole</h2><div class="big" id="sF">0 / 31</div><div class="ind" id="sFi"></div></div>
+<div class="card"><h2>Constância na Oração</h2><div class="big" id="sO">0 / 31</div><div class="ind" id="sOi"></div></div>
+<div class="card"><h2>Cordão de 3 Dobras (100%)</h2><div class="big" id="sC">0 / 31</div><div class="ind" id="sCi">Sequência: 0d</div></div>
+</section>
 
-      <!-- Identificação e Nomes -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-4 space-y-3">
-          <div class="text-xs font-medium uppercase tracking-wider text-zinc-400">Nomes do Casal</div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[11px] text-zinc-500 block mb-1">Ele</label>
-              <input id="name-him" type="text" value="Ele" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-400" />
-            </div>
-            <div>
-              <label class="text-[11px] text-zinc-500 block mb-1">Ela</label>
-              <input id="name-her" type="text" value="Ela" class="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-amber-400" />
-            </div>
-          </div>
-        </div>
+<section class="card">
+<h2>Os 31 dias</h2>
+<div class="grid" id="grid"></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="copy">Copiar resumo para WhatsApp</button><span class="sync" id="copied"></span></div>
+</section>
+</div>
 
-        <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-4 space-y-3">
-          <div class="text-xs font-medium uppercase tracking-wider text-zinc-400">Quem está neste celular?</div>
-          <div class="grid grid-cols-3 gap-2" id="device-role-selector">
-            <button data-role="him" class="role-btn py-2 px-2 rounded-lg text-xs font-medium border border-zinc-700 bg-zinc-950 text-zinc-300 transition">
-              Ele
-            </button>
-            <button data-role="her" class="role-btn py-2 px-2 rounded-lg text-xs font-medium border border-zinc-700 bg-zinc-950 text-zinc-300 transition">
-              Ela
-            </button>
-            <button data-role="both" class="role-btn py-2 px-2 rounded-lg text-xs font-medium border border-amber-500/50 bg-amber-500/15 text-amber-300 transition">
-              Ambos
-            </button>
-          </div>
-        </div>
-      </div>
+<script type="module">
+/* ===== CONFIGURAÇÃO DO FIREBASE: cole aqui as credenciais do seu app web ===== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCanevkFQu9NZS4FiREzQqj0fDy66agi7w", authDomain: "promessa-264f9.firebaseapp.com", projectId: "promessa-264f9", storageBucket: "promessa-264f9.firebasestorage.app", messagingSenderId: "1055179698234", appId: "1:1055179698234:web:809203e64cced09bb10503"
+};
+/* ============================================================================= */
 
-      <!-- Versículo -->
-      <div class="bg-gradient-to-r from-amber-500/10 via-zinc-900 to-emerald-500/10 border border-amber-500/20 rounded-xl p-4">
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <span id="verse-ref" class="text-xs font-semibold uppercase tracking-wider text-amber-400">Eclesiastes 4:9-12 • Cordão de Três Dobras</span>
-          <button id="next-verse-btn" class="text-xs text-zinc-400 hover:text-white underline">Trocar palavra</button>
-        </div>
-        <p id="verse-text" class="text-sm text-zinc-200 leading-relaxed">
-          "É melhor ter companhia do que estar sozinho... O cordão de três dobras (você, ela e Deus no centro do propósito) não se rompe com facilidade."
-        </p>
-      </div>
-    </section>
+const START = new Date("2026-12-14T00:00:00-03:00").getTime();
+const END = new Date("2027-01-14T00:00:00-03:00").getTime();
+const TOTAL_H = 744, DAYS = 31, DAY_MS = 86400000;
+const VERSES = [
+ {r:"Eclesiastes 4:9-12",t:"Cordão de Três Dobras",x:"Melhor é serem dois do que um, porque têm melhor paga do seu trabalho. Porque se caírem, um levanta o seu companheiro; mas ai do que estiver só; pois, caindo, não haverá outro que o levante. [...] E se alguém prevalecer contra um, dois lhe resistirão; e o cordão de três dobras não se rompe tão depressa.",e:"Companhia, apoio mútuo e Deus no centro do propósito: o terceiro fio da corda."},
+ {r:"1 Tessalonicenses 4:3-4",t:"Santificação e Honra",x:"Porque a vontade de Deus é esta: a vossa santificação; que vos abstenhais da prostituição; que cada um de vós saiba possuir o seu vaso em santificação e honra.",e:"Autocontrole e pureza como cuidado com o corpo e com o outro."},
+ {r:"Mateus 26:41",t:"Vigilância e Oração",x:"Vigiai e orai, para que não entreis em tentação; o espírito, na verdade, está pronto, mas a carne é fraca.",e:"A oração diária é a nossa vigilância contra a fraqueza."},
+ {r:"Filipenses 4:13",t:"Força no Propósito",x:"Tudo posso naquele que me fortalece.",e:"Não é a nossa força que sustenta o propósito, é a dele."}
+];
 
-    <!-- Placar do Casal -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="glass-card rounded-2xl p-5 space-y-3">
-        <div class="text-xs uppercase tracking-wider text-zinc-400">Firmeza & Autocontrole</div>
-        <div class="flex items-baseline justify-between">
-          <span id="pure-couple-count" class="mono text-2xl font-bold text-white">0 / 31</span>
-          <span class="text-xs text-emerald-400">dias juntos</span>
-        </div>
-        <div class="space-y-1.5 text-xs text-zinc-400 pt-1">
-          <div class="flex justify-between"><span id="label-pure-him">Ele:</span><span id="stat-pure-him" class="mono text-zinc-200">0/31</span></div>
-          <div class="flex justify-between"><span id="label-pure-her">Ela:</span><span id="stat-pure-her" class="mono text-zinc-200">0/31</span></div>
-        </div>
-      </div>
+const LS = "cordao3_v1";
+let S = { ele:"Ele", ela:"Ela", verse:0, me:"ambos", code:"", days:{} };
+try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||"{}")); }catch(e){}
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
 
-      <div class="glass-card rounded-2xl p-5 space-y-3">
-        <div class="text-xs uppercase tracking-wider text-zinc-400">Constância na Oração</div>
-        <div class="flex items-baseline justify-between">
-          <span id="pray-couple-count" class="mono text-2xl font-bold text-white">0 / 31</span>
-          <span class="text-xs text-amber-400">dias juntos</span>
-        </div>
-        <div class="space-y-1.5 text-xs text-zinc-400 pt-1">
-          <div class="flex justify-between"><span id="label-pray-him">Ele:</span><span id="stat-pray-him" class="mono text-zinc-200">0/31</span></div>
-          <div class="flex justify-between"><span id="label-pray-her">Ela:</span><span id="stat-pray-her" class="mono text-zinc-200">0/31</span></div>
-        </div>
-      </div>
+/* ---------- Firebase (carregado só se houver configuração) ---------- */
+let db=null, fs=null, unsub=null;
+async function initFirebase(){
+  if(!FIREBASE_CONFIG.projectId) return false;
+  try{
+    const app = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
+    fs = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+    db = fs.getFirestore(app.initializeApp(FIREBASE_CONFIG));
+    return true;
+  }catch(e){ console.warn(e); return false; }
+}
+function setSync(t){ $("sync").textContent = t; }
+function saveLocal(){ localStorage.setItem(LS, JSON.stringify(S)); }
+let applyingRemote=false;
+function persist(){
+  saveLocal();
+  if(db && S.code && !applyingRemote){
+    fs.setDoc(fs.doc(db,"salas",S.code),{ele:S.ele,ela:S.ela,verse:S.verse,days:S.days,t:Date.now()},{merge:true})
+      .then(()=>setSync("Sincronizado · sala "+S.code)).catch(()=>setSync("Offline: salvo no aparelho"));
+  }
+}
+function connect(){
+  const c = $("code").value.trim().toUpperCase();
+  if(!c){ setSync("Digite um código"); return; }
+  S.code = c; saveLocal();
+  if(!db){ setSync("Firebase não configurado: modo local (sala "+c+")"); return; }
+  if(unsub) unsub();
+  unsub = fs.onSnapshot(fs.doc(db,"salas",c), snap=>{
+    if(snap.exists()){
+      const d = snap.data();
+      applyingRemote=true;
+      S.ele=d.ele||S.ele; S.ela=d.ela||S.ela; S.verse=d.verse??S.verse; S.days=d.days||{};
+      applyingRemote=false; saveLocal(); render();
+      setSync("Sincronizado · sala "+c);
+    } else { persist(); }
+  }, ()=>setSync("Offline: salvo no aparelho"));
+}
+function genCode(){
+  const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c="";
+  for(let i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)];
+  $("code").value=c; connect();
+}
 
-      <div class="glass-card rounded-2xl p-5 space-y-3">
-        <div class="text-xs uppercase tracking-wider text-zinc-400">Cordão de 3 Dobras (100%)</div>
-        <div class="flex items-baseline justify-between">
-          <span id="full-couple-count" class="mono text-2xl font-bold text-amber-400">0 / 31</span>
-          <span id="streak-text" class="text-xs text-zinc-300">Sequência: 0d</span>
-        </div>
-        <p class="text-xs text-zinc-400 pt-1">
-          Dias em que ambos cumpriram a pureza e a oração diária.
-        </p>
-      </div>
-    </section>
+/* ---------- Cronômetro ---------- */
+function tick(){
+  const now = Date.now();
+  let ms = Math.max(0, END-now), st;
+  if(now<START){ st="Aguardando início"; ms=END-START; }
+  else if(now>=END){ st="Concluído"; }
+  else st="Em andamento";
+  const tot = Math.floor(ms/1000);
+  $("d").textContent=pad(Math.floor(tot/86400));
+  $("h").textContent=pad(Math.floor(tot%86400/3600));
+  $("m").textContent=pad(Math.floor(tot%3600/60));
+  $("s").textContent=pad(tot%60);
+  const el = Math.min(Math.max(now-START,0),END-START);
+  const p = el/(END-START)*100;
+  $("pct").textContent=p.toFixed(2)+"%";
+  $("hrs").textContent=Math.floor(el/3600000)+"h / "+TOTAL_H+"h";
+  $("bar").style.width=p+"%";
+  $("status").textContent=st;
+}
+function todayIdx(){
+  const now=Date.now(); if(now<START||now>=END) return -1;
+  return Math.floor((now-START)/DAY_MS);
+}
 
-    <!-- Checklist dos 31 Dias -->
-    <section class="glass-card rounded-2xl p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-semibold text-white">Checklist dos 31 Dias (14/12 a 13/01)</h2>
-          <p class="text-xs text-zinc-400">Marque diariamente o compromisso de firmeza e oração.</p>
-        </div>
-        <button id="copy-summary-btn" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition">
-          Copiar Placar para WhatsApp
-        </button>
-      </div>
+/* ---------- Dados dos dias ---------- */
+const g = (i,k)=>!!(S.days[i]&&S.days[i][k]);
+function setK(i,k,v){ S.days[i]=S.days[i]||{}; S.days[i][k]=v; }
+function full(i){ return g(i,"fe")&&g(i,"fa")&&g(i,"oe")&&g(i,"oa"); }
+function dateLabel(i){
+  const d=new Date(START+i*DAY_MS+12*3600000); // meio-dia evita erro de fuso
+  return pad(d.getUTCDate())+"/"+pad(d.getUTCMonth()+1);
+}
+function canEdit(side){ return S.me==="ambos"||S.me===side; }
 
-      <div id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
-    </section>
-  </div>
+function toggle(i,k){
+  const side = k.endsWith("e")?"ele":"ela";
+  if(!canEdit(side)) return;
+  setK(i,k,!g(i,k)); persist(); render();
+}
+function toggleAll(i){
+  if(S.me!=="ambos") return;
+  const v=!full(i);
+  ["fe","fa","oe","oa"].forEach(k=>setK(i,k,v)); persist(); render();
+}
 
-  <!-- Firebase SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* ---------- Renderização ---------- */
+function render(){
+  document.querySelectorAll(".nEle").forEach(e=>e.textContent=S.ele||"Ele");
+  document.querySelectorAll(".nEla").forEach(e=>e.textContent=S.ela||"Ela");
+  if(document.activeElement!==$("inEle")) $("inEle").value=S.ele;
+  if(document.activeElement!==$("inEla")) $("inEla").value=S.ela;
+  $("me").value=S.me; if(document.activeElement!==$("code")) $("code").value=S.code;
+  const v=VERSES[S.verse%VERSES.length];
+  $("verse").innerHTML="<small>"+v.r+" · "+v.t+"</small><p>“"+v.x+"”</p><em>"+v.e+"</em>";
 
-    // Configuração pública de demonstração (substituível pelo seu próprio projeto Firebase se desejar)
-    const firebaseConfig = {
-      apiKey: "AIzaSyDemoKeyPropositoCasal2026",
-      authDomain: "proposito-casal-2026.firebaseapp.com",
-      projectId: "proposito-casal-2026"
-    };
+  let fe=0,fa=0,oe=0,oa=0,fj=0,oj=0,cj=0,seq=0,run=0;
+  const ti=todayIdx(), lim = ti<0 ? (Date.now()>=END?DAYS-1:-1) : ti;
+  for(let i=0;i<DAYS;i++){
+    if(g(i,"fe"))fe++; if(g(i,"fa"))fa++; if(g(i,"oe"))oe++; if(g(i,"oa"))oa++;
+    if(g(i,"fe")&&g(i,"fa"))fj++; if(g(i,"oe")&&g(i,"oa"))oj++;
+    if(full(i))cj++;
+  }
+  for(let i=0;i<=lim;i++){ if(full(i)) run++; else if(i<lim) run=0; }
+  seq=run;
+  $("sF").textContent=fj+" / 31"; $("sFi").textContent=S.ele+": "+fe+" · "+S.ela+": "+fa;
+  $("sO").textContent=oj+" / 31"; $("sOi").textContent=S.ele+": "+oe+" · "+S.ela+": "+oa;
+  $("sC").textContent=cj+" / 31"; $("sCi").textContent="Sequência: "+seq+"d";
 
-    let db = null;
-    let unsubscribeSnapshot = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    } catch (e) {
-      console.warn("Modo offline ativo:", e);
-    }
+  const grid=$("grid"); grid.innerHTML="";
+  for(let i=0;i<DAYS;i++){
+    const el=document.createElement("div");
+    el.className="day"+(i===ti?" today":"")+(full(i)?" full":"");
+    const b=(k,l,side)=>'<button data-i="'+i+'" data-k="'+k+'" class="'+(g(i,k)?"on":"")+'" '+(canEdit(side)?"":"disabled")+'>'+l+'</button>';
+    el.innerHTML='<h3>Dia '+pad(i+1)+' · '+dateLabel(i)+(i===ti?' <span class="tag">HOJE</span>':'')+'</h3>'
+      +'<div class="who">'+S.ele+'</div><div class="pair">'+b("fe","Firme","ele")+b("oe","Orou","ele")+'</div>'
+      +'<div class="who">'+S.ela+'</div><div class="pair">'+b("fa","Firme","ela")+b("oa","Orou","ela")+'</div>'
+      +'<button data-all="'+i+'" '+(S.me==="ambos"?"":"disabled")+'>'+(full(i)?"Desmarcar":"Completar")+'</button>';
+    grid.appendChild(el);
+  }
+}
 
-    const START_DATE = new Date("2026-12-14T00:00:00-03:00");
-    const END_DATE = new Date("2027-01-14T00:00:00-03:00");
-    const TOTAL_DAYS = 31;
+/* ---------- Eventos ---------- */
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||b.disabled) return;
+  if(b.dataset.all!==undefined) toggleAll(+b.dataset.all);
+  else toggle(+b.dataset.i,b.dataset.k);
+});
+$("inEle").addEventListener("input",e=>{S.ele=e.target.value.trim()||"Ele";persist();render();});
+$("inEla").addEventListener("input",e=>{S.ela=e.target.value.trim()||"Ela";persist();render();});
+$("nextVerse").onclick=()=>{S.verse=(S.verse+1)%VERSES.length;persist();render();};
+$("me").onchange=e=>{S.me=e.target.value;saveLocal();render();};
+$("connect").onclick=connect;
+$("newCode").onclick=genCode;
+$("copy").onclick=async()=>{
+  const cj=[...Array(DAYS).keys()].filter(full).length;
+  const el=Math.min(Math.max(Date.now()-START,0),END-START);
+  const txt="✝️ *Cordão de Três Dobras*\n"+S.ele+" & "+S.ela+"\n\n⏳ Progresso: "+(el/(END-START)*100).toFixed(2)+"% ("+Math.floor(el/3600000)+"h / "+TOTAL_H+"h)\n🔥 Cordão de 3 Dobras: "+cj+" / 31 dias · "+$("sCi").textContent+"\n🙏 Oração juntos: "+$("sO").textContent+"\n💪 Firmeza juntos: "+$("sF").textContent+"\n\n🔑 Código da sala: "+(S.code||"(local)");
+  try{ await navigator.clipboard.writeText(txt); $("copied").textContent="Copiado!"; }
+  catch(e){ prompt("Copie o texto:",txt); }
+  setTimeout(()=>$("copied").textContent="",2500);
+};
 
-    const verses = [
-      {
-        ref: "Eclesiastes 4:9-12 • Cordão de Três Dobras",
-        text: '"É melhor ter companhia do que estar sozinho... O cordão de três dobras (você, ela e Deus no centro do propósito) não se rompe com facilidade."'
-      },
-      {
-        ref: "1 Tessalonicenses 4:3-4 • Santificação e Honra",
-        text: '"A vontade de Deus é que vocês sejam santificados: abstenham-se da imoralidade sexual e cada um saiba controlar o próprio corpo com santidade e honra."'
-      },
-      {
-        ref: "Mateus 26:41 • Vigilância e Oração",
-        text: '"Vigiem e orem para que não caiam em tentação. O espírito está pronto, mas a carne é fraca."'
-      },
-      {
-        ref: "Filipenses 4:13 • Força no Propósito",
-        text: '"Tudo posso naquele que me fortalece."'
-      }
-    ];
-    let verseIdx = 0;
-
-    let state = {
-      roomCode: localStorage.getItem("proposito_room_code") || "CASAL-1412",
-      role: localStorage.getItem("proposito_device_role") || "both",
-      nameHim: localStorage.getItem("proposito_name_him") || "Ele",
-      nameHer: localStorage.getItem("proposito_name_her") || "Ela",
-      days: JSON.parse(localStorage.getItem("proposito_days_data") || "{}")
-    };
-
-    const roomInput = document.getElementById("room-code-input");
-    const syncStatus = document.getElementById("sync-status");
-    const nameHimInput = document.getElementById("name-him");
-    const nameHerInput = document.getElementById("name-her");
-
-    roomInput.value = state.roomCode;
-    nameHimInput.value = state.nameHim;
-    nameHerInput.value = state.nameHer;
-
-    function saveLocal() {
-      localStorage.setItem("proposito_room_code", state.roomCode);
-      localStorage.setItem("proposito_device_role", state.role);
-      localStorage.setItem("proposito_name_him", state.nameHim);
-      localStorage.setItem("proposito_name_her", state.nameHer);
-      localStorage.setItem("proposito_days_data", JSON.stringify(state.days));
-    }
-
-    async function pushToCloud() {
-      saveLocal();
-      if (!db || !state.roomCode) return;
-      try {
-        syncStatus.textContent = "Sincronizando...";
-        await setDoc(doc(db, "propositos", state.roomCode), {
-          nameHim: state.nameHim,
-          nameHer: state.nameHer,
-          days: state.days,
-          updatedAt: Date.now()
-        }, { merge: true });
-        syncStatus.textContent = "Sincronizado (" + state.roomCode + ")";
-        syncStatus.className = "text-xs font-normal px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300";
-      } catch (err) {
-        syncStatus.textContent = "Salvo localmente (Offline)";
-        syncStatus.className = "text-xs font-normal px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300";
-      }
-    }
-
-    function connectRoom(code) {
-      const clean = (code || "").trim().toUpperCase();
-      if (!clean) return;
-      state.roomCode = clean;
-      roomInput.value = clean;
-      saveLocal();
-
-      if (unsubscribeSnapshot) {
-        unsubscribeSnapshot();
-        unsubscribeSnapshot = null;
-      }
-
-      if (!db) {
-        syncStatus.textContent = "Modo Local";
-        return;
-      }
-
-      try {
-        unsubscribeSnapshot = onSnapshot(doc(db, "propositos", clean), (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data.nameHim) { state.nameHim = data.nameHim; nameHimInput.value = data.nameHim; }
-            if (data.nameHer) { state.nameHer = data.nameHer; nameHerInput.value = data.nameHer; }
-            if (data.days) { state.days = data.days; }
-            saveLocal();
-            renderAll();
-          } else {
-            pushToCloud();
-          }
-          syncStatus.textContent = "Conectado: " + clean;
-          syncStatus.className = "text-xs font-normal px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300";
-        }, () => {
-          syncStatus.textContent = "Salvo no navegador (Local)";
-          syncStatus.className = "text-xs font-normal px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300";
-        });
-      } catch (e) {
-        syncStatus.textContent = "Salvo no navegador (Local)";
-      }
-    }
-
-    function updateTimer() {
-      const now = new Date();
-      const totalMs = END_DATE - START_DATE;
-      const badge = document.getElementById("status-badge");
-
-      if (now < START_DATE) {
-        const diff = START_DATE - now;
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Aguardando início (14/12)';
-        renderClock(diff);
-        document.getElementById("percent-text").textContent = "0.00%";
-        document.getElementById("hours-text").textContent = "0h / 744h";
-        document.getElementById("progress-bar").style.width = "0%";
-        return;
-      }
-
-      if (now >= END_DATE) {
-        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Propósito Concluído!';
-        renderClock(0);
-        document.getElementById("percent-text").textContent = "100.00%";
-        document.getElementById("hours-text").textContent = "744h / 744h";
-        document.getElementById("progress-bar").style.width = "100%";
-        return;
-      }
-
-      const elapsed = now - START_DATE;
-      const remaining = END_DATE - now;
-      const pct = Math.min(100, Math.max(0, (elapsed / totalMs) * 100));
-      const elapsedHours = Math.floor(elapsed / (1000 * 60 * 60));
-
-      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Em andamento';
-      renderClock(remaining);
-      document.getElementById("percent-text").textContent = pct.toFixed(2) + "%";
-      document.getElementById("hours-text").textContent = `${elapsedHours}h / 744h`;
-      document.getElementById("progress-bar").style.width = pct + "%";
-    }
-
-    function renderClock(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const d = Math.floor(totalSec / 86400);
-      const h = Math.floor((totalSec % 86400) / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-
-    function renderRoleButtons() {
-      document.querySelectorAll(".role-btn").forEach(btn => {
-        const r = btn.dataset.role;
-        if (r === "him") btn.textContent = state.nameHim;
-        if (r === "her") btn.textContent = state.nameHer;
-        if (r === "both") btn.textContent = "Ambos";
-
-        if (r === state.role) {
-          btn.className = "role-btn py-2 px-2 rounded-lg text-xs font-semibold border border-amber-500/60 bg-amber-500/20 text-amber-300 transition";
-        } else {
-          btn.className = "role-btn py-2 px-2 rounded-lg text-xs font-medium border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-zinc-200 transition";
-        }
-      });
-    }
-
-    function renderStats() {
-      let pureHim = 0, pureHer = 0, pureBoth = 0;
-      let prayHim = 0, prayHer = 0, prayBoth = 0;
-      let fullBoth = 0, currentStreak = 0;
-
-      for (let i = 1; i <= TOTAL_DAYS; i++) {
-        const d = state.days[i] || {};
-        if (d.himPure) pureHim++;
-        if (d.herPure) pureHer++;
-        if (d.himPure && d.herPure) pureBoth++;
-
-        if (d.himPray) prayHim++;
-        if (d.herPray) prayHer++;
-        if (d.himPray && d.herPray) prayBoth++;
-
-        if (d.himPure && d.herPure && d.himPray && d.herPray) {
-          fullBoth++;
-          currentStreak++;
-        } else {
-          currentStreak = 0;
-        }
-      }
-
-      document.getElementById("label-pure-him").textContent = state.nameHim + ":";
-      document.getElementById("label-pure-her").textContent = state.nameHer + ":";
-      document.getElementById("label-pray-him").textContent = state.nameHim + ":";
-      document.getElementById("label-pray-her").textContent = state.nameHer + ":";
-
-      document.getElementById("stat-pure-him").textContent = `${pureHim}/31`;
-      document.getElementById("stat-pure-her").textContent = `${pureHer}/31`;
-      document.getElementById("pure-couple-count").textContent = `${pureBoth} / 31`;
-
-      document.getElementById("stat-pray-him").textContent = `${prayHim}/31`;
-      document.getElementById("stat-pray-her").textContent = `${prayHer}/31`;
-      document.getElementById("pray-couple-count").textContent = `${prayBoth} / 31`;
-
-      document.getElementById("full-couple-count").textContent = `${fullBoth} / 31`;
-      document.getElementById("streak-text").textContent = `Sequência: ${currentStreak}d`;
-    }
-
-    function renderDaysGrid() {
-      const grid = document.getElementById("days-grid");
-      grid.innerHTML = "";
-      const now = new Date();
-
-      for (let i = 1; i <= TOTAL_DAYS; i++) {
-        const dateObj = new Date(START_DATE.getTime() + (i - 1) * 86400000);
-        const dayStr = String(dateObj.getDate()).padStart(2, "0");
-        const monthStr = String(dateObj.getMonth() + 1).padStart(2, "0");
-
-        const isToday =
-          now.getFullYear() === dateObj.getFullYear() &&
-          now.getMonth() === dateObj.getMonth() &&
-          now.getDate() === dateObj.getDate();
-
-        const d = state.days[i] || { himPure: false, himPray: false, herPure: false, herPray: false };
-        const isComplete = d.himPure && d.himPray && d.herPure && d.herPray;
-
-        const canEditHim = state.role === "him" || state.role === "both";
-        const canEditHer = state.role === "her" || state.role === "both";
-
-        const card = document.createElement("div");
-        card.className = `rounded-xl p-3.5 border transition ${
-          isComplete
-            ? "bg-emerald-950/25 border-emerald-500/40"
-            : isToday
-            ? "bg-zinc-900 border-amber-500/60"
-            : "bg-zinc-900/60 border-zinc-800"
-        }`;
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="mono text-xs font-bold text-white">Dia ${String(i).padStart(2, "0")}</span>
-              <span class="text-xs text-zinc-400">(${dayStr}/${monthStr})</span>
-              ${isToday ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">HOJE</span>' : ''}
-            </div>
-            <button data-day="${i}" class="complete-day-btn text-[11px] px-2 py-0.5 rounded border ${
-              isComplete
-                ? "border-emerald-500/40 bg-emerald-500/20 text-emerald-300"
-                : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
-            }">
-              ${isComplete ? "100% Feito" : "Completar"}
-            </button>
-          </div>
-
-          <div class="space-y-2 text-xs">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-zinc-300 truncate max-w-[80px]">${state.nameHim}</span>
-              <div class="flex gap-1.5">
-                <button data-day="${i}" data-field="himPure" ${!canEditHim ? "disabled" : ""} class="toggle-btn px-2 py-1 rounded-md border text-[11px] font-medium transition ${
-                  d.himPure ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300" : "bg-zinc-950 border-zinc-800 text-zinc-400"
-                } ${!canEditHim ? "opacity-40 cursor-not-allowed" : "hover:border-zinc-600"}">
-                  Firme
-                </button>
-                <button data-day="${i}" data-field="himPray" ${!canEditHim ? "disabled" : ""} class="toggle-btn px-2 py-1 rounded-md border text-[11px] font-medium transition ${
-                  d.himPray ? "bg-amber-500/20 border-amber-500/50 text-amber-300" : "bg-zinc-950 border-zinc-800 text-zinc-400"
-                } ${!canEditHim ? "opacity-40 cursor-not-allowed" : "hover:border-zinc-600"}">
-                  Orou
-                </button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-zinc-300 truncate max-w-[80px]">${state.nameHer}</span>
-              <div class="flex gap-1.5">
-                <button data-day="${i}" data-field="herPure" ${!canEditHer ? "disabled" : ""} class="toggle-btn px-2 py-1 rounded-md border text-[11px] font-medium transition ${
-                  d.herPure ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300" : "bg-zinc-950 border-zinc-800 text-zinc-400"
-                } ${!canEditHer ? "opacity-40 cursor-not-allowed" : "hover:border-zinc-600"}">
-                  Firme
-                </button>
-                <button data-day="${i}" data-field="herPray" ${!canEditHer ? "disabled" : ""} class="toggle-btn px-2 py-1 rounded-md border text-[11px] font-medium transition ${
-                  d.herPray ? "bg-amber-500/20 border-amber-500/50 text-amber-300" : "bg-zinc-950 border-zinc-800 text-zinc-400"
-                } ${!canEditHer ? "opacity-40 cursor-not-allowed" : "hover:border-zinc-600"}">
-                  Orou
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      }
-
-      document.querySelectorAll(".toggle-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const day = btn.dataset.day;
-          const field = btn.dataset.field;
-          if (!state.days[day]) state.days[day] = {};
-          state.days[day][field] = !state.days[day][field];
-          renderAll();
-          pushToCloud();
-        });
-      });
-
-      document.querySelectorAll(".complete-day-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const day = btn.dataset.day;
-          const d = state.days[day] || {};
-          const allTrue = d.himPure && d.himPray && d.herPure && d.herPray;
-          state.days[day] = {
-            himPure: !allTrue,
-            himPray: !allTrue,
-            herPure: !allTrue,
-            herPray: !allTrue
-          };
-          renderAll();
-          pushToCloud();
-        });
-      });
-    }
-
-    function renderAll() {
-      renderRoleButtons();
-      renderStats();
-      renderDaysGrid();
-    }
-
-    // Eventos UI
-    document.getElementById("connect-room-btn").addEventListener("click", () => connectRoom(roomInput.value));
-    document.getElementById("generate-room-btn").addEventListener("click", () => {
-      const rand = "CASAL-" + Math.floor(1000 + Math.random() * 9000);
-      connectRoom(rand);
-    });
-
-    nameHimInput.addEventListener("input", (e) => {
-      state.nameHim = e.target.value || "Ele";
-      renderAll();
-      pushToCloud();
-    });
-
-    nameHerInput.addEventListener("input", (e) => {
-      state.nameHer = e.target.value || "Ela";
-      renderAll();
-      pushToCloud();
-    });
-
-    document.querySelectorAll(".role-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.role = btn.dataset.role;
-        saveLocal();
-        renderAll();
-      });
-    });
-
-    document.getElementById("next-verse-btn").addEventListener("click", () => {
-      verseIdx = (verseIdx + 1) % verses.length;
-      document.getElementById("verse-ref").textContent = verses[verseIdx].ref;
-      document.getElementById("verse-text").textContent = verses[verseIdx].text;
-    });
-
-    document.getElementById("copy-summary-btn").addEventListener("click", () => {
-      const full = document.getElementById("full-couple-count").textContent;
-      const pct = document.getElementById("percent-text").textContent;
-      const daysLeft = document.getElementById("days").textContent;
-      const text = `Propósito de 1 Mês (${state.nameHim} & ${state.nameHer})\nProgresso do tempo: ${pct} (Faltam ${daysLeft} dias)\nCordão de 3 Dobras (100%): ${full} dias\nCódigo da sala: ${state.roomCode}`;
-      navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copy-summary-btn");
-      btn.textContent = "Copiado!";
-      setTimeout(() => (btn.textContent = "Copiar Placar para WhatsApp"), 2000);
-    });
-
-    // Inicialização
-    renderAll();
-    updateTimer();
-    setInterval(updateTimer, 1000);
-    connectRoom(state.roomCode);
-  </script>
+/* ---------- Início ---------- */
+render(); tick(); setInterval(tick,1000);
+setInterval(()=>{ if(todayIdx()!==window.__ti){ window.__ti=todayIdx(); render(); } },60000);
+initFirebase().then(ok=>{
+  if(ok && S.code){ $("code").value=S.code; connect(); }
+  else setSync(ok?"Digite um código e conecte":"Modo local (Firebase não configurado)");
+});
+</script>
 </body>
 </html>
